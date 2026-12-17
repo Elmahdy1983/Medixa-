@@ -87,12 +87,20 @@ Flutter Developer
 
 *Medixa – Making Healthcare More Accessible.*
 
+
 ## 📱 App Screenshots
 
-<p align="center">
-  <img src="screenshots/5.jpeg" width="200"/>
-  <img src="screenshots/6.jpeg" width="200"/>
-  <img src="screenshots/9.jpeg" width="200"/>
-  <img src="screenshots/10.jpeg" width="200"/>
-  <img src="screenshots/11.jpeg" width="200"/>
-</p>
+### Splash Screen
+![Splash Screen](./assets/screenshots/5.jpeg)
+
+### Onboarding
+![Onboarding](./assets/screenshots/6.jpeg)
+
+### Login
+![Login](./assets/screenshots/9.jpeg)
+
+### Home Screen
+![Home Screen](./assets/screenshots/10.jpeg)
+
+### Additional Screen
+![Additional Screen](./assets/screenshots/11.jpeg)
