@@ -12,8 +12,8 @@ class _TopStartLocation extends FloatingActionButtonLocation {
 
 /// زرار "التالي" للتجربة: دايرة صغيرة شفافة فيها سهم، تقدر تسحبها لأي مكان،
 /// وتفضل في نفس المكان في كل الشاشات.
-/// مخفي في كل الشاشات، ويظهر بس في الشاشة اللي بتنادي:
-/// DevNextButton.maybe(onTap, show: true)
+/// _enabled = true: السهم ظاهر في كل الشاشات.
+/// _enabled = false: مخفي، ويظهر بس في الشاشة اللي بتنادي show: true
 class DevNextButton extends StatelessWidget {
   final VoidCallback onTap;
 
@@ -24,11 +24,10 @@ class DevNextButton extends StatelessWidget {
 
   static const FloatingActionButtonLocation location = _TopStartLocation();
 
-  /// true = السهم يظهر في كل الشاشات (من غير ما تحتاج show)
-  static const bool _enabled = false;
+  /// true = السهم يظهر في كل الشاشات، false = مخفي (إلا اللي فيها show: true)
+  static const bool _enabled = true;
 
-  /// استخدمه في Scaffold: floatingActionButton: DevNextButton.maybe(..., show: true)
-  /// show: true = الشاشة دي بس هيظهر فيها السهم
+  /// استخدمه في Scaffold: floatingActionButton: DevNextButton.maybe(...)
   static Widget? maybe(VoidCallback onTap,
           {String label = 'التالي', bool show = false}) =>
       (_enabled || show) ? DevNextButton(onTap: onTap, label: label) : null;
