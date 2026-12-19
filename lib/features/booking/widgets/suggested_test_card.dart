@@ -99,31 +99,27 @@ class _Info extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        // Wrap: الشارة جنب العنوان لو فيه مكان، ولو مفيش بتنزل تحته
+        // (بدل ما العنوان يضيق ويتكتب حرف حرف)
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Expanded(
-              child: Text(test.displayName,
-                  style: const TextStyle(
-                      fontFamily: 'Cairo',
-                      fontSize: 17,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.textDark)),
-            ),
-            if (test.badge != null) ...[
-              const SizedBox(width: 8),
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 72),
-                child: _Badge(text: test.badge!),
-              ),
-            ],
+            Text(test.displayName,
+                style: const TextStyle(
+                    fontFamily: 'Cairo',
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.textDark)),
+            if (test.badge != null) _Badge(text: test.badge!),
           ],
         ),
         if (test.description != null) ...[
           const SizedBox(height: 6),
           Text(test.description!,
               style: const TextStyle(
-                  fontSize: 13, height: 1.6, color: AppColors.textGrey)),
+                  fontSize: 12, height: 1.6, color: AppColors.textGrey)),
         ],
       ],
     );
@@ -146,7 +142,7 @@ class _Badge extends StatelessWidget {
         text,
         textAlign: TextAlign.center,
         style: const TextStyle(
-            fontSize: 11,
+            fontSize: 10.5,
             fontWeight: FontWeight.bold,
             color: Color(0xFF55627C)),
       ),
@@ -165,7 +161,7 @@ class _AddButton extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
+        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
         decoration: BoxDecoration(
           color: added ? AppColors.accent : const Color(0xFFE6EEFF),
           borderRadius: BorderRadius.circular(20),
@@ -177,11 +173,11 @@ class _AddButton extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(added ? Icons.check : Icons.add,
-                size: 15, color: added ? Colors.white : AppColors.accent),
+                size: 14, color: added ? Colors.white : AppColors.accent),
             const SizedBox(width: 4),
             Text(added ? 'تمت الإضافة' : 'إضافة',
                 style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 12.5,
                     fontWeight: FontWeight.bold,
                     color: added ? Colors.white : AppColors.accent)),
           ],

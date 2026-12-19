@@ -30,15 +30,21 @@ class AiBanner extends StatelessWidget {
         children: [
           const _RobotBadge(),
           const SizedBox(width: 12),
+          // FittedBox: العنوان يفضل 3 سطور زي التصميم، ولو المكان ضيق
+          // يصغر لوحده بدل ما يتكسر لسطور كتير
           const Expanded(
-            child: Text(
-              'هل تعاني من\nأعراض ولا تعرف\nالتحليل المناسب؟',
-              style: TextStyle(
-                  fontFamily: 'Cairo',
-                  color: Colors.white,
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  height: 1.35),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(
+                'هل تعاني من\nأعراض ولا تعرف\nالتحليل المناسب؟',
+                style: TextStyle(
+                    fontFamily: 'Cairo',
+                    color: Colors.white,
+                    fontSize: 17,
+                    fontWeight: FontWeight.bold,
+                    height: 1.35),
+              ),
             ),
           ),
           const SizedBox(width: 8),
@@ -77,7 +83,7 @@ class _AskButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
         decoration: BoxDecoration(
           color: AppColors.accent,
           borderRadius: BorderRadius.circular(20),
@@ -92,7 +98,7 @@ class _AskButton extends StatelessWidget {
         child: const Text('اسأل المساعد',
             style: TextStyle(
                 color: Colors.white,
-                fontSize: 13,
+                fontSize: 12,
                 fontWeight: FontWeight.bold)),
       ),
     );

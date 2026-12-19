@@ -21,8 +21,21 @@ class MedixaApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      builder: (context, child) =>
-          Directionality(textDirection: TextDirection.rtl, child: child!),
+      builder: (context, child) {
+        final mq = MediaQuery.of(context);
+        return MediaQuery(
+          // حجم الخط في إعدادات الموبايل ما يكبّرش خطوط التطبيق
+          // عن التصميم (أقصى تكبير 1.0)
+          data: mq.copyWith(
+            textScaler: mq.textScaler.clamp(
+              minScaleFactor: 0.9,
+              maxScaleFactor: 1.0,
+            ),
+          ),
+          child: Directionality(
+              textDirection: TextDirection.rtl, child: child!),
+        );
+      },
       initialRoute: AppRoutes.splash,
       routes: AppRoutes.routes,
     );

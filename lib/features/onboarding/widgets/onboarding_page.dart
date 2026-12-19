@@ -73,17 +73,22 @@ class OnboardingPage extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(28, 28, 28, 8),
                 child: Column(
                   children: [
-                    Text.rich(
-                      TextSpan(
-                        style: const TextStyle(
-                            fontFamily: 'Cairo',
-                            fontSize: 27,
-                            fontWeight: FontWeight.w800,
-                            height: 1.4,
-                            color: AppColors.textBlack),
-                        children: _titleSpans(),
+                    // FittedBox: العنوان يفضل على سطر واحد، ولو الشاشة
+                    // ضيقة يصغر لوحده بدل ما يتكسر
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text.rich(
+                        TextSpan(
+                          style: const TextStyle(
+                              fontFamily: 'Cairo',
+                              fontSize: 24,
+                              fontWeight: FontWeight.w800,
+                              height: 1.4,
+                              color: AppColors.textBlack),
+                          children: _titleSpans(),
+                        ),
+                        textAlign: TextAlign.center,
                       ),
-                      textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 10),
                     // FittedBox: لو الشاشة ضيقة النص يصغر شوية بدل ما
