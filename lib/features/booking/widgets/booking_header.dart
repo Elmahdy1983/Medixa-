@@ -42,7 +42,7 @@ class BookingHeader extends StatelessWidget {
                     child: Text(title,
                         style: const TextStyle(
                             fontFamily: 'Cairo',
-                            fontSize: 22,
+                            fontSize: 19,
                             fontWeight: FontWeight.w800,
                             color: AppColors.textDark)),
                   ),
@@ -66,7 +66,7 @@ class BookingHeader extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(subtitle!,
                     style: const TextStyle(
-                        fontSize: 13, color: AppColors.textGrey)),
+                        fontSize: 12, color: AppColors.textGrey)),
               ],
             ],
           ),

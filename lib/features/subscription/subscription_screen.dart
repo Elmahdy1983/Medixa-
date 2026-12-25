@@ -65,7 +65,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                               fontFamily: 'Cairo',
-                              fontSize: 23,
+                              fontSize: 20,
                               fontWeight: FontWeight.w800,
                               color: AppColors.textDark)),
                       const SizedBox(height: 8),

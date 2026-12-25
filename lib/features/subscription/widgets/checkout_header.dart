@@ -10,26 +10,28 @@ class CheckoutHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       height: 44,
-      child: Stack(
-        alignment: Alignment.center,
+      child: Row(
         children: [
-          Text(title,
-              style: const TextStyle(
-                  fontFamily: 'Cairo',
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.textDark)),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: CircleIconButton(
-              icon: Icons.arrow_back,
-              onTap: () => Navigator.maybePop(context),
+          CircleIconButton(
+            icon: Icons.arrow_back,
+            onTap: () => Navigator.maybePop(context),
+          ),
+          const SizedBox(width: 10),
+          // العنوان واخد المساحة اللي بين الزرار والشارة بس، فمش هيلمسهم.
+          // ولو المكان ضيق جداً بيصغر لوحده بدل ما يتداخل.
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(title,
+                  style: const TextStyle(
+                      fontFamily: 'Cairo',
+                      fontSize: 17,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textDark)),
             ),
           ),
-          const Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: _SecureChip(),
-          ),
+          const SizedBox(width: 10),
+          const _SecureChip(),
         ],
       ),
     );

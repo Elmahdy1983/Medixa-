@@ -76,8 +76,9 @@ class DisclaimerCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
+          // start بدل justify: الكلمات بمسافات عادية من غير فراغات كبيرة
           Text(body,
-              textAlign: TextAlign.justify,
+              textAlign: TextAlign.start,
               style: TextStyle(fontSize: 13.5, height: 1.8, color: bodyColor)),
         ],
       ),

@@ -45,13 +45,13 @@ class HomeServiceCard extends StatelessWidget {
                   Text(title,
                       style: const TextStyle(
                           fontFamily: 'Cairo',
-                          fontSize: 17,
+                          fontSize: 15,
                           fontWeight: FontWeight.bold,
                           color: AppColors.primary)),
                   const SizedBox(height: 3),
                   Text(subtitle,
                       style: const TextStyle(
-                          fontSize: 13, color: AppColors.textGrey)),
+                          fontSize: 12, color: AppColors.textGrey)),
                 ],
               ),
             ),

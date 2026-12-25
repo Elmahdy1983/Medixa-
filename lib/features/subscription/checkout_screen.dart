@@ -149,7 +149,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       text: 'تأكيد الدفع وتفعيل الاشتراك • ${plan.priceText}',
                       icon: Icons.lock_outline,
                       iconFirst: true,
-                      fontSize: 16,
+                      fontSize: 14,
                       onPressed: () => _confirm(plan),
                     ),
                     const SizedBox(height: 10),

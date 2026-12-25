@@ -60,23 +60,35 @@ class GradientButton extends StatelessWidget {
           child: InkWell(
             onTap: onPressed,
             borderRadius: radius,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                if (iconWidget != null && iconFirst) ...[
-                  iconWidget,
-                  const SizedBox(width: 8),
+            child: Padding(
+              // حشو جانبي: النص ما يلمسش حواف الزرار
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (iconWidget != null && iconFirst) ...[
+                    iconWidget,
+                    const SizedBox(width: 8),
+                  ],
+                  // Flexible + FittedBox: لو النص أطول من الزرار يصغر لوحده
+                  // وإلا يفضل بحجمه العادي بالظبط
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(text,
+                          maxLines: 1,
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: fontSize,
+                              fontWeight: FontWeight.bold)),
+                    ),
+                  ),
+                  if (iconWidget != null && !iconFirst) ...[
+                    const SizedBox(width: 8),
+                    iconWidget,
+                  ],
                 ],
-                Text(text,
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: fontSize,
-                        fontWeight: FontWeight.bold)),
-                if (iconWidget != null && !iconFirst) ...[
-                  const SizedBox(width: 8),
-                  iconWidget,
-                ],
-              ],
+              ),
             ),
           ),
         ),
